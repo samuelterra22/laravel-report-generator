@@ -6,12 +6,13 @@ namespace SamuelTerra22\ReportGenerator\Tests\Unit;
 
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Mockery;
+use Mockery\MockInterface;
 use SamuelTerra22\ReportGenerator\ReportMedia\PdfReport;
 use SamuelTerra22\ReportGenerator\Tests\TestCase;
 
 class PdfReportDompdfFooterTest extends TestCase
 {
-    private function makeQueryWithResults(array $results): \Mockery\MockInterface
+    private function makeQueryWithResults(array $results): MockInterface
     {
         $resultObjects = array_map(fn ($row) => $this->makeResultObject($row), $results);
 

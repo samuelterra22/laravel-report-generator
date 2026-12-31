@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace SamuelTerra22\ReportGenerator\Tests\Unit;
 
 use Mockery;
+use Mockery\MockInterface;
 use SamuelTerra22\ReportGenerator\ReportMedia\PdfReport;
 use SamuelTerra22\ReportGenerator\Tests\TestCase;
 
 class PdfReportEventsTest extends TestCase
 {
-    private function makeQueryWithResults(array $results): \Mockery\MockInterface
+    private function makeQueryWithResults(array $results): MockInterface
     {
         $resultObjects = array_map(fn ($row) => $this->makeResultObject($row), $results);
 
@@ -28,7 +29,7 @@ class PdfReportEventsTest extends TestCase
         return $query;
     }
 
-    private function makePdfMock(): Mockery\MockInterface
+    private function makePdfMock(): MockInterface
     {
         $pdfMock = Mockery::mock();
         $pdfMock->shouldReceive('setOption')->andReturnSelf();

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SamuelTerra22\ReportGenerator;
 
 use Config;
+use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\Str;
 
 abstract class ReportGenerator
@@ -366,7 +367,7 @@ abstract class ReportGenerator
         return $prefix.':'.md5($title.$columnKeys.$meta.$limit.$groupBy);
     }
 
-    protected function getCache(): \Illuminate\Contracts\Cache\Repository
+    protected function getCache(): Repository
     {
         $store = $this->cacheStore ?? Config::get('report-generator.cache_store');
 
