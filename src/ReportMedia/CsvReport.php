@@ -37,7 +37,7 @@ class CsvReport extends ReportGenerator
             }
         }
 
-        $csv = Writer::createFromFileObject(new \SplTempFileObject);
+        $csv = Writer::from(new \SplTempFileObject);
 
         if ($this->showMeta) {
             foreach ($this->headers['meta'] as $key => $value) {
@@ -109,7 +109,7 @@ class CsvReport extends ReportGenerator
 
         $this->fireCallbacks($this->onCompleteCallbacks);
 
-        $csv->output($filename.'.csv');
+        $csv->download($filename.'.csv');
     }
 
     private function formatRow($result)
@@ -127,7 +127,7 @@ class CsvReport extends ReportGenerator
                     $displayAs = $this->editColumns[$colName]['displayAs'];
                     if (is_object($displayAs) && $displayAs instanceof Closure) {
                         $displayedColValue = $displayAs($result);
-                    } elseif (! (is_object($displayAs) && $displayAs instanceof Closure)) {
+                    } else {
                         $displayedColValue = $displayAs;
                     }
                 }

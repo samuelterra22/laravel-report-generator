@@ -1,26 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '''
-				#^Call to deprecated method createFromFileObject\(\) of class League\\Csv\\AbstractCsv\:
-				since version 9\.27\.0
-
-				Returns a new instance from a SplFileObject\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: src/ReportMedia/CsvReport.php
-
-		-
-			message: '''
-				#^Call to deprecated method output\(\) of class League\\Csv\\AbstractCsv\:
-				since version 9\.18\.0$#
-			'''
-			identifier: method.deprecated
-			count: 1
-			path: src/ReportMedia/CsvReport.php
-
-		-
 			message: '#^Parameter \#1 \.\.\.\$values of method Illuminate\\Support\\Collection\<int,string\>\:\:push\(\) expects string, null given\.$#'
 			identifier: argument.type
 			count: 2

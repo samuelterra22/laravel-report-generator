@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SamuelTerra22\ReportGenerator;
 
+use Maatwebsite\Excel\ExcelServiceProvider;
 use SamuelTerra22\ReportGenerator\ReportMedia\CsvReport;
 use SamuelTerra22\ReportGenerator\ReportMedia\ExcelReport;
 use SamuelTerra22\ReportGenerator\ReportMedia\PdfReport;
@@ -26,6 +27,6 @@ class ReportGeneratorServiceProvider extends PackageServiceProvider
         $this->app->bind('excel.report.generator', fn ($app) => new ExcelReport);
         $this->app->bind('csv.report.generator', fn ($app) => new CsvReport);
         $this->app->bind('report.exporter', fn ($app) => new ReportExporter);
-        $this->app->register(\Maatwebsite\Excel\ExcelServiceProvider::class);
+        $this->app->register(ExcelServiceProvider::class);
     }
 }

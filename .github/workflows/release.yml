@@ -30,8 +30,12 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Release only when a commit asks for one (feat, fix, perf or a breaking
+          # change). docs, ci, test and chore commits do not create a version.
+          default_bump: false
 
       - name: Create a GitHub release
+        if: steps.tag_version.outputs.new_tag != ''
         uses: ncipollo/release-action@v1
         with:
           tag: ${{ steps.tag_version.outputs.new_tag }}

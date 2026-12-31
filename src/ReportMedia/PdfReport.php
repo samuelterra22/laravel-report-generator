@@ -40,12 +40,16 @@ class PdfReport extends ReportGenerator
 
         if ($html === null) {
             if ($this->withoutManipulation) {
-                $html = \View::make('laravel-report-generator::without-manipulation-pdf-template',
+                /** @var view-string $view */
+                $view = 'laravel-report-generator::without-manipulation-pdf-template';
+                $html = \View::make($view,
                     compact('headers', 'columns', 'showTotalColumns', 'query', 'limit', 'groupByArr', 'orientation',
                         'showHeader', 'showMeta', 'applyFlush', 'showNumColumn', 'columnFormats',
                         'conditionalFormats', 'onRowCallbacks', 'footerContent', 'headerContent'))->render();
             } else {
-                $html = \View::make('laravel-report-generator::general-pdf-template',
+                /** @var view-string $view */
+                $view = 'laravel-report-generator::general-pdf-template';
+                $html = \View::make($view,
                     compact('headers', 'columns', 'editColumns', 'showTotalColumns', 'styles', 'query', 'limit',
                         'groupByArr', 'orientation', 'showHeader', 'showMeta', 'applyFlush', 'showNumColumn',
                         'columnFormats', 'conditionalFormats', 'onRowCallbacks', 'footerContent', 'headerContent'))->render();

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SamuelTerra22\ReportGenerator\Tests\Feature;
 
 use Mockery;
+use Mockery\MockInterface;
 use SamuelTerra22\ReportGenerator\ReportMedia\CsvReport;
 use SamuelTerra22\ReportGenerator\Tests\TestCase;
 
@@ -18,7 +19,7 @@ class CSVReportIntegrationTest extends TestCase
         return ob_get_clean();
     }
 
-    private function makeQuery(array $resultObjects): \Mockery\MockInterface
+    private function makeQuery(array $resultObjects): MockInterface
     {
         $query = Mockery::mock('Illuminate\Database\Query\Builder');
         $query->shouldReceive('take')->andReturnSelf();

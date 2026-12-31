@@ -221,7 +221,7 @@ class ExcelReport extends ReportGenerator
                     $displayAs = $this->editColumns[$colName]['displayAs'];
                     if (is_object($displayAs) && $displayAs instanceof Closure) {
                         $displayedColValue = $displayAs($result);
-                    } elseif (! (is_object($displayAs) && $displayAs instanceof Closure)) {
+                    } else {
                         $displayedColValue = $displayAs;
                     }
                 }
